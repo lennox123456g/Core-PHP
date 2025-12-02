@@ -1,0 +1,40 @@
+creaing ,deleting and moving files 
+cfeating ad changing time it was last modified 
+use touch() function 
+
+ If the file already exists, its modification time will be changed either to the current time or 
+the time given in the second parameter if it is specified. If you want to specify this time, you 
+should give it in timestamp format. If the file doesn’t exist, it will be created. The access time of 
+the file will also change, by default to the current system time or alternatively to the timestamp 
+you specify in the optional atime parameter.
+
+
+Delete using unlink() function 
+
+You can copy and move files with the copy() and rename() functions, as follows:
+ copy($source_path, $destination_path);
+ rename($oldfile, $newfile); 
+The rename() function serves double duty as a function to move files from place to place 
+because PHP doesn’t have a move function beyond the specific move_uploaded_file() func
+tion. Whether you can move files from file system to file system and whether files are over
+written when rename() is used are operating system dependent, so check the effects on your 
+server. Also, be careful about the path you use to the filename. If  relative, this will be relative to 
+the location of the script, not the original file.
+
+
+Changing File Properties
+ In addition to viewing file properties, you can alter them as well, if the web server user has the 
+proper filesystem permissions.
+ Each of the chgrp(file, group), chmod(file, permissions), and chown(file, user) 
+functions behaves similarly to its Unix equivalent. None of these functions will work in 
+Windows-based systems, although chown() will execute and always return true.
+398 Chapter 17  Interacting with the File System and the Server
+ The chgrp() function changes the group of a file. It can be used to change the group only to 
+groups of which the user is a member unless the user is root.
+ The chmod() function changes the permissions on a file. The permissions you pass to it are 
+in the usual Unix chmod form. You should prefix them with a 0 (a zero) to show that they are 
+in octal, as in this example:
+ chmod('somefile.txt', 0777);
+ The chown() function changes the owner of a file. It can be used only if the script is running 
+as root, which should never happen, unless you are specifically running the script from the 
+command line to perform an administrative task.

@@ -1,0 +1,89 @@
+ Strategies for Dealing with Security
+ One of the greatest features of the Internet—the openness and accessibility of all machines to 
+each other—also turns out to be one of the biggest headaches that you as a web application 
+author have to face. With so many computers out there, the users of some are bound to have 
+less than noble intentions. With all this danger swirling around us, it can be intimidating to 
+think about exposing a web application dealing with potentially confidential information such 
+as credit card numbers, bank account information, or health records to the global network. But 
+business must go on, and we as the authors must look beyond simply securing the e-commerce 
+portions of our application, and develop an approach to planning for and dealing with security. 
+The key is to find one with the appropriate balance between the need to protect ourselves and 
+the need to actually do business and have a working application.
+
+//so each compuetrcan access any computer 
+
+filter all user input
+
+2.Double check  expected values with case statements for example
+//we must always check the user input data is what we expected
+
+3//filter basic elements 
+can co
+ HTML form elements have no types associated with them and most simply pass strings (which 
+may, in turn, represent things such as dates, times, or numbers) to the server. Thus, even if 
+you have a numeric field, you cannot assume or trust that it was truly entered as such. Even 
+in environments where particularly powerful client-side code can try to make sure that the 
+value entered is of a particular type, there is no guarantee that the values will not be sent to the 
+server directly, as we saw in the previous section.
+
+
+so alwas convet the types 
+ $number_of_nights = (int)$_POST['num_nights'];
+  if ($number_of_nights == 0)
+  {
+    echo "ERROR: Invalid number of nights for the room!";
+    exit;
+  }
+
+  //even dates make sure it is not mixed 
+
+
+SQL Injection,
+  taking advantage of pooorly protected code and user permisssions to excute extra SQL
+  kitty_cat; DELETE FROM users;
+ could become quite a problem for us.
+ 1.■
+ Use parameterized queries wherever possible. These queries separate SQL from data. The
+ case where this won’t help you is for column and table names, as these cannot be passed
+via parameterized query. However, because you have a priori knowledge of your schema, 
+you can whitelist appropriate values.
+
+Make sure that all input conforms to what you expect it to be. If our usernames are
+ supposed to be up to 50 characters long and include only letters and numbers, we can be
+ sure that "; DELETE FROM users" at the end of it is probably something we would not
+ want to permit. Writing the PHP code to make sure input conforms to the appropriate
+ possible values before we even send it to the database server means we can print out a
+ much more meaningful error than the database would give us (were it checking such
+ things), and reduce our risks.
+
+ The mysqli extension has the added security advantage of allowing only a single query to 
+execute with the mysqli_query or mysqli::query methods. To execute multiple queries, 
+you have to use the mysqli_multi_query or mysqli::multi_query methods, which help us 
+prevent the execution of additional potentially harmful statements or queries.
+
+
+Escaping Output
+ Of nearly equal importa
+ USING htmlcharacters  and html Entities
+
+ message board application are a bit custom here 
+
+
+ //database security 
+
+ Make sure that all data is backed up daily and stored off-site or in another region, so that
+ even if our data center is destroyed, we still have the data elsewhere.
+ Have documentation, also off-site, on how to re-create the server environments and set
+ up the web application. Rehearse this re-creation at least once.
+ Have a full copy of all source code necessary for our web application, also in multiple
+ locations. This might be an external source code repository stored on GitHub or similar,
+ as well as in the production environment.
+ For larger teams, prohibit all members of the team from traveling in one vehicle, such as
+ a car or airplane, so that if there is an accident, we will be affected less. This is actually
+ required by some business insurance policies
+ Have automated tools running to make sure that server operation is normal, and have an
+ on-call roster so you know who will be responsible for solving problems outside business
+ hours.
+ Make arrangements with a hardware provider to have new hardware immediately
+ available in the case that your data center is destroyed, or keep spares on hand. It would
+ be most frustrating to have to wait 4 to 6 weeks for new servers.

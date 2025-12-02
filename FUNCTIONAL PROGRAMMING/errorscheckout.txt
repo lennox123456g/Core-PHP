@@ -1,0 +1,7 @@
+Check these things if you see this error message:
+ 
+ Is the function name spelled correctly?
+ Does the function exist in the version of PHP you are using?
+ Is the function part of an extension you don't have installed or enabled?
+ Is the function in a file you have not included?
+ Is the function in scope?

@@ -1,0 +1,11 @@
+
+customers( CustomerID,Name,Adress,City)
+Books(ISBN,Author,Title,Price)
+Order_Items(OrderID,ISBN,Quantity)
+Book_Reviews(ISBN,Review)
+
+//the PRIMARY KEY IS ALWAYS UNDERLINED AND THE FOREIGN KEY IS ITALIC 
+
+
+
+

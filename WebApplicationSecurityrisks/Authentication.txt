@@ -1,0 +1,88 @@
+this is asing a user to prove their identity 
+ The most common method 
+of authentication used on websites is asking visitors to provide a unique login name and a 
+password. Authentication is usually used to allow or disallow access to particular pages or 
+resources, but can be optional, or used for other purposes such as personalization.
+
+//hash passwords using the md5() function
+///do this before storing passwords in the database 
+
+ In older versions of PHP, it was typical practice to explicitly use one of the provided one-way 
+hash functions. The oldest and least secure is the Unix Crypt algorithm, provided by the 
+function crypt(). Then there’s the Message Digest 5 (MD5) algorithm, implemented in the 
+function md5(). More recently people have used Secure Hashing Algorithm functions such as 
+sha1() and sha256(), among others.
+ The problem with explicitly specifying a hash function is that as time passes, hashing 
+algorithms become insecure. How does this happen? Security researchers find a way to break 
+the hash. This becomes easier as computing power increases, too
+
+SECURING PASSWORDS 
+A SALT IN THE PASSWORD 
+
+ Regardless of whether you store your data in a database or a file, storing the passwords as plain 
+text is an unnecessary risk. A one-way hashing algorithm can provide better security with very 
+little extra effort.
+370 Chapter 16  Implementing Authentication Methods with PHP
+ In older versions of PHP, it was typical practice to explicitly use one of the provided one-way 
+hash functions. The oldest and least secure is the Unix Crypt algorithm, provided by the 
+function crypt(). Then there’s the Message Digest 5 (MD5) algorithm, implemented in the 
+function md5(). More recently people have used Secure Hashing Algorithm functions such as 
+sha1() and sha256(), among others.
+ The problem with explicitly specifying a hash function is that as time passes, hashing 
+algorithms become insecure. How does this happen? Security researchers find a way to break 
+the hash. This becomes easier as computing power increases, too.
+ As of PHP 5.5, and still present in PHP 7, a function called password_hash()applies a strong 
+one-way hashing function to a string. The prototype for this function is
+ string password_hash ( string $password , integer $algo [, array $options ] )
+ Because the algorithm to use is a variable, this enables you to change the hashing algorithm by 
+changing configuration instead of code, and by changing it in a single place.
+ One other nice thing here is that there is a constant called PASSWORD_DEFAULT, which you can 
+pass in as the name of the hashing algorithm. PHP will update the value of this over versions 
+to keep it pointed at a secure algorithm. The default algorithm is CRYPT_BLOWFISH, which you 
+can also specify explicitly by passing in PASSWORD_BCRYPT as the $algo parameter. 
+With PASSWORD_BCRYPT, it will also generate a salt for you. A salt, in this context, is a 
+randomly generated piece of data added to the password before hashing. It makes it more 
+difficult for someone to guess a password.
+ Given the string $password and the PASSWORD_BCRYPT function, this function will return a 
+60-character hash. Strings returned by password_hash() contain all the information necessary
+ to reproduce the hash. This includes the algorithm used and the salt.
+ This string cannot be decrypted and turned back into the original string even by its creator, so 
+it might not seem very useful at first glance. The property that makes such hashing functions 
+useful is that the output is deterministic. Given the same string, it will return the same result 
+every time it is run.
+ Rather than having PHP code like
+ if (($name == 'username') && 
+    ($password == 'password')) {
+  // OK passwords match
+ }
+ you can have code like
+ if (password_verify($password, $hash)) {
+  // OK passwords match
+ }
+ You do not need to know what the password looked like before you used the hashing function 
+on it. You need to know only if the hash of the password typed in is the same as the hash of 
+the password that has been set previously
+
+
+ As already mentioned, hard-coding acceptable usernames and passwords into a script is a bad 
+idea. You should use a separate file or a database to store them.
+ Keep in mind that the hash functions generally return data of a fixed size. In the case of 
+PASSWORD_BCRYPT, it is 60 characters when represented as a string. Future algorithms may 
+generate longer hashes, so you should make sure that your database column has space for such 
+future expansion—255 characters is a reasonable length for now.
+
+
+STRONG SECURITY 
+BASIC AUTHENTICATION,SSL  AND DIGITAL CERTIFICATES 
+
+ Fortunately, authenticating users is a common task, so authentication facilities are built into 
+HTTP. Scripts or web servers can request authentication from a web browser. The web browser 
+is then responsible for displaying a dialog box or similar device to obtain required information 
+from the user.
+ Although the web server requests new authentication details for every user request, the web 
+browser does not need to request the user’s details for every page. The browser generally stores 
+these details for as long as the user has a browser window open and automatically resends them 
+to the web server as required without user interaction.
+ This feature of HTTP is called basic authentication. You can trigger basic authentication using 
+PHP or using mechanisms built into your web server. We look first at the PHP method and then 
+the Apache method.
